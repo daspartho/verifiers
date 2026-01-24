@@ -170,6 +170,7 @@ PY
         self,
         pip_install_packages: str = "numpy sympy scipy",
         max_startup_wait_seconds: int = 30,
+        docker_image: str = "python:3.11-slim",
         **kwargs: Any,
     ) -> None:
         pip_install_command = (
@@ -195,7 +196,7 @@ PY
         self.max_startup_wait_seconds = max_startup_wait_seconds
         super().__init__(
             sandbox_name="python-env",
-            docker_image="python:3.11-slim",
+            docker_image=docker_image,
             start_command=start_command,
             **kwargs,
         )
